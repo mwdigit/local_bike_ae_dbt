@@ -1,0 +1,75 @@
+# ===============================================
+# 📦 DBT PROJECT CONFIGURATION
+# Project: Local Bike Analytics
+# ===============================================
+
+name: 'my_new_project'
+version: '1.0.0'
+config-version: 2
+
+profile: 'my_new_project'
+
+# ===============================================
+# 📁 Structure du projet
+# ===============================================
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+seed-paths: ["seeds"]
+snapshot-paths: ["snapshots"]
+target-path: "target"
+clean-targets: ["target", "dbt_modules"]
+
+# ===============================================
+# 🧩 Matérialisation par défaut
+# ===============================================
+models:
+  my_new_project:
+    +materialized: view
+    +persist_docs:
+      relation: true
+      columns: true
+
+    # ---------- LAYER 1 : STAGING ----------
+    staging:
+      +schema: stg_local_bike_database
+      +materialized: view
+      +tags: ["staging"]
+
+    # ---------- LAYER 2 : INTERMEDIATE ----------
+    intermediate:
+      +schema: int_local_bike_database
+      +materialized: view
+      +tags: ["intermediate"]
+
+    # ---------- LAYER 3 : MARTS ----------
+    marts:
+      +schema: mart_local_bike_database
+      +materialized: view
+      +tags: ["mart"]
+
+# ===============================================
+# 🧰 Variables globales
+# ===============================================
+vars:
+  # Exemple : ajout de variables globales pour les analyses futures
+  default_discount_rate: 0.10
+  currency_symbol: "€"
+
+# ===============================================
+# 🧪 Tests automatiques
+# ===============================================
+tests:
+  +store_failures: true
+  +schema: test_results
+
+# ===============================================
+# 🧾 Documentation
+# ===============================================
+docs:
+  context:
+    project_name: "Local Bike Analytics"
+    description: "Pipeline analytique DBT sur BigQuery pour l’analyse des ventes, stocks et clients."
+  generate:
+    persist_docs: true

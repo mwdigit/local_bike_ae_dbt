@@ -1,0 +1,127 @@
+version: 2
+
+models:
+
+  # ===============================================================
+  # 🟩 mart_local_bike_database__sales_performance
+  # ===============================================================
+  - name: mart_local_bike_database__sales_performance
+    description: >
+      Table de faits agrégée des ventes pour Looker Studio.
+      Contient une ligne par jour, magasin et catégorie de produit,
+      avec la possibilité d’agréger dynamiquement par semaine, mois ou année.
+    columns:
+      - name: order_date
+        description: "Date de la commande (type DATE, utilisée pour les agrégations temporelles dans Looker Studio)."
+        tests:
+          - not_null
+      - name: store_city
+        description: "Ville du magasin où la vente a été réalisée."
+      - name: category_name
+        description: "Catégorie du produit vendu."
+      - name: total_sales
+        description: "Chiffre d’affaires total (arrondi à 2 décimales)."
+      - name: total_units_sold
+        description: "Nombre total d’unités vendues."
+      - name: avg_unit_price
+        description: "Prix unitaire moyen (arrondi à 2 décimales)."
+      - name: total_orders
+        description: "Nombre total de commandes."
+
+  # ===============================================================
+  # 🟦 mart_local_bike_database__customer_behavior
+  # ===============================================================
+  - name: mart_local_bike_database__customer_behavior
+    description: >
+      Vue analytique du comportement client par État.
+      Permet d’analyser la fidélisation, le panier moyen et la répartition géographique des revenus.
+    columns:
+      - name: customer_state
+        description: "État de résidence du client."
+      - name: customer_city
+        description: "Ville de résidence du client."
+      - name: nb_customers
+        description: "Nombre de clients uniques."
+      - name: nb_orders
+        description: "Nombre total de commandes passées par les clients de l’État."
+      - name: total_revenue
+        description: "Chiffre d’affaires total (arrondi à 2 décimales)."
+      - name: avg_revenue_per_customer
+        description: "Revenu moyen par client (arrondi à 2 décimales)."
+      - name: avg_orders_per_customer
+        description: "Nombre moyen de commandes par client."
+
+  # ===============================================================
+  # 🟨 mart_local_bike_database__stock_efficiency
+  # ===============================================================
+  - name: mart_local_bike_database__stock_efficiency
+    description: >
+      Vue analytique sur l’efficacité des stocks par magasin et catégorie.
+      Calcule le taux de rotation et la disponibilité des produits.
+    columns:
+      - name: store_id
+        description: "Identifiant du magasin."
+        tests:
+          - not_null
+      - name: store_city
+        description: "Ville du magasin."
+      - name: category_name
+        description: "Catégorie de produit."
+      - name: total_stock
+        description: "Quantité totale disponible en stock."
+      - name: total_sold
+        description: "Quantité totale vendue."
+      - name: stock_turnover_ratio
+        description: "Ratio de rotation des stocks (arrondi à 2 décimales)."
+        tests:
+          - accepted_range:
+              min_value: 0
+              inclusive: true
+
+  # ===============================================================
+  # 🟧 mart_local_bike_database__store_comparison
+  # ===============================================================
+  - name: mart_local_bike_database__store_comparison
+    description: >
+      Vue de comparaison des performances entre magasins.
+      Permet d’analyser le chiffre d’affaires, le volume de ventes et la clientèle unique.
+    columns:
+      - name: store_name
+        description: "Nom du magasin."
+        tests:
+          - not_null
+      - name: store_city
+        description: "Ville du magasin."
+      - name: total_revenue
+        description: "Chiffre d’affaires total du magasin (arrondi à 2 décimales)."
+      - name: total_orders
+        description: "Nombre total de commandes effectuées."
+      - name: total_customers
+        description: "Nombre total de clients uniques."
+      - name: avg_sales_per_customer
+        description: "Chiffre d’affaires moyen par client (arrondi à 2 décimales)."
+
+  # ===============================================================
+  # 🟥 mart_local_bike_database__operations_dashboard
+  # ===============================================================
+  - name: mart_local_bike_database__operations_dashboard
+    description: >
+      Tableau de bord global des opérations par magasin.
+      Regroupe les indicateurs clés : ventes, commandes, clients, performance employés et stock moyen.
+    columns:
+      - name: store_name
+        description: "Nom du magasin."
+        tests:
+          - not_null
+      - name: store_city
+        description: "Ville du magasin."
+      - name: total_orders
+        description: "Nombre total de commandes enregistrées."
+      - name: total_sales
+        description: "Chiffre d’affaires total du magasin (arrondi à 2 décimales)."
+      - name: total_customers
+        description: "Nombre total de clients uniques."
+      - name: avg_sales_per_staff
+        description: "Ventes moyennes par employé (arrondies à 2 décimales)."
+      - name: avg_stock_level
+        description: "Stock moyen disponible dans le magasin (arrondi à 2 décimales)."

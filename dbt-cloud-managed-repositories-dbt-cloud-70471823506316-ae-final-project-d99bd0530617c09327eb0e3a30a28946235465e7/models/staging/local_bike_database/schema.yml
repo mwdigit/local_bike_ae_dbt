@@ -1,0 +1,231 @@
+version: 2
+
+models:
+
+  # ===============================================================
+  # 🟩 stg_local_bike_database__brands
+  # ===============================================================
+  - name: stg_local_bike_database__brands
+    description: "Table des marques de vélos disponibles chez Local Bike."
+    columns:
+      - name: brand_id
+        description: "Identifiant unique de la marque."
+        tests:
+          - unique
+          - not_null
+      - name: brand_name
+        description: "Nom de la marque de vélo."
+
+  # ===============================================================
+  # 🟦 stg_local_bike_database__categories
+  # ===============================================================
+  - name: stg_local_bike_database__categories
+    description: "Table des catégories de produits (route, VTT, urbain, accessoires, etc.)."
+    columns:
+      - name: category_id
+        description: "Identifiant unique de la catégorie."
+        tests:
+          - unique
+          - not_null
+      - name: category_name
+        description: "Nom de la catégorie de produit."
+
+  # ===============================================================
+  # 🟨 stg_local_bike_database__customers
+  # ===============================================================
+  - name: stg_local_bike_database__customers
+    description: "Table des clients de Local Bike : identité, contact et localisation."
+    columns:
+      - name: customer_id
+        description: "Identifiant unique du client."
+        tests:
+          - unique
+          - not_null
+      - name: first_name
+        description: "Prénom du client."
+      - name: last_name
+        description: "Nom du client."
+      - name: email
+        description: "Adresse email du client."
+      - name: state
+        description: "État de résidence du client."
+      - name: city
+        description: "Ville de résidence du client."
+      - name: street
+        description: "Adresse postale du client."
+      - name: zip_code
+        description: "Code postal du client."
+
+  # ===============================================================
+  # 🟧 stg_local_bike_database__products
+  # ===============================================================
+  - name: stg_local_bike_database__products
+    description: "Table des produits vendus (vélos et accessoires)."
+    columns:
+      - name: product_id
+        description: "Identifiant unique du produit."
+        tests:
+          - unique
+          - not_null
+      - name: product_name
+        description: "Nom du produit."
+      - name: brand_id
+        description: "Identifiant de la marque associée."
+        tests:
+          - relationships:
+              to: ref('stg_local_bike_database__brands')
+              field: brand_id
+      - name: category_id
+        description: "Identifiant de la catégorie associée."
+        tests:
+          - relationships:
+              to: ref('stg_local_bike_database__categories')
+              field: category_id
+      - name: model_year
+        description: "Année du modèle."
+      - name: unit_price
+        description: "Prix unitaire du produit."
+
+  # ===============================================================
+  # 🟥 stg_local_bike_database__orders
+  # ===============================================================
+  - name: stg_local_bike_database__orders
+    description: "Table des commandes passées par les clients dans les magasins Local Bike."
+    columns:
+      - name: order_id
+        description: "Identifiant unique de la commande."
+        tests:
+          - unique
+          - not_null
+      - name: customer_id
+        description: "Identifiant du client associé à la commande."
+        tests:
+          - relationships:
+              to: ref('stg_local_bike_database__customers')
+              field: customer_id
+      - name: store_id
+        description: "Identifiant du magasin où la commande a été passée."
+        tests:
+          - relationships:
+              to: ref('stg_local_bike_database__stores')
+              field: store_id
+      - name: staff_id
+        description: "Identifiant de l’employé ayant traité la commande."
+        tests:
+          - relationships:
+              to: ref('stg_local_bike_database__staffs')
+              field: staff_id
+      - name: order_created_at
+        description: "Date de création de la commande."
+      - name: order_status
+        description: "Statut actuel de la commande."
+
+  # ===============================================================
+  # 🟫 stg_local_bike_database__order_items
+  # ===============================================================
+  - name: stg_local_bike_database__order_items
+    description: "Table des lignes de commande : détail des produits vendus et des montants associés."
+    columns:
+      - name: order_item_id
+        description: "Identifiant unique de la ligne de commande."
+        tests:
+          - unique
+          - not_null
+      - name: order_id
+        description: "Identifiant de la commande associée."
+        tests:
+          - relationships:
+              to: ref('stg_local_bike_database__orders')
+              field: order_id
+      - name: product_id
+        description: "Identifiant du produit concerné."
+        tests:
+          - relationships:
+              to: ref('stg_local_bike_database__products')
+              field: product_id
+      - name: quantity
+        description: "Quantité vendue du produit."
+      - name: unit_price
+        description: "Prix unitaire du produit."
+      - name: discount
+        description: "Remise appliquée sur la ligne de commande."
+      - name: total_item_order_amount
+        description: "Montant total de la ligne (arrondi à 2 décimales)."
+
+  # ===============================================================
+  # 🟪 stg_local_bike_database__staffs
+  # ===============================================================
+  - name: stg_local_bike_database__staffs
+    description: "Table des employés et vendeurs travaillant dans les magasins Local Bike."
+    columns:
+      - name: staff_id
+        description: "Identifiant unique de l’employé."
+        tests:
+          - unique
+          - not_null
+      - name: store_id
+        description: "Magasin d’affectation de l’employé."
+        tests:
+          - relationships:
+              to: ref('stg_local_bike_database__stores')
+              field: store_id
+      - name: first_name
+        description: "Prénom de l’employé."
+      - name: last_name
+        description: "Nom de l’employé."
+      - name: email
+        description: "Adresse email de l’employé."
+      - name: phone
+        description: "Numéro de téléphone de l’employé."
+
+  # ===============================================================
+  # 🟫 stg_local_bike_database__stocks
+  # ===============================================================
+  - name: stg_local_bike_database__stocks
+    description: "Table des niveaux de stock par produit et par magasin."
+    columns:
+      - name: stock_id
+        description: "Identifiant unique du stock."
+        tests:
+          - unique
+          - not_null
+      - name: store_id
+        description: "Identifiant du magasin."
+        tests:
+          - relationships:
+              to: ref('stg_local_bike_database__stores')
+              field: store_id
+      - name: product_id
+        description: "Identifiant du produit."
+        tests:
+          - relationships:
+              to: ref('stg_local_bike_database__products')
+              field: product_id
+      - name: quantity
+        description: "Quantité en stock (arrondie à 2 décimales)."
+
+  # ===============================================================
+  # 🟦 stg_local_bike_database__stores
+  # ===============================================================
+  - name: stg_local_bike_database__stores
+    description: "Table des magasins Local Bike et de leurs informations de contact et de localisation."
+    columns:
+      - name: store_id
+        description: "Identifiant unique du magasin."
+        tests:
+          - unique
+          - not_null
+      - name: store_name
+        description: "Nom du magasin."
+      - name: phone
+        description: "Numéro de téléphone du magasin."
+      - name: email
+        description: "Adresse email du magasin."
+      - name: street
+        description: "Adresse postale du magasin."
+      - name: city
+        description: "Ville du magasin."
+      - name: state
+        description: "État ou région du magasin."
+      - name: zip_code
+        description: "Code postal du magasin."

@@ -1,0 +1,153 @@
+version: 2
+
+models:
+
+  # ===============================================================
+  # 🟩 int_local_bike_database__sales
+  # ===============================================================
+  - name: int_local_bike_database__sales
+    description: >
+      Fait consolidé des ventes reliant commandes, produits, magasins, clients et employés.
+      Sert de base principale pour les analyses commerciales et opérationnelles.
+    columns:
+      - name: order_id
+        description: "Identifiant unique de la commande."
+        tests:
+          - not_null
+      - name: order_created_at
+        description: "Date de création de la commande."
+      - name: store_id
+        description: "Identifiant du magasin où la commande a été réalisée."
+      - name: staff_id
+        description: "Identifiant de l’employé ayant géré la commande."
+      - name: customer_id
+        description: "Identifiant du client ayant passé la commande."
+      - name: product_id
+        description: "Identifiant du produit vendu."
+      - name: brand_id
+        description: "Identifiant de la marque du produit."
+      - name: category_id
+        description: "Identifiant de la catégorie du produit."
+      - name: brand_name
+        description: "Nom de la marque du produit."
+      - name: category_name
+        description: "Nom de la catégorie du produit."
+      - name: store_name
+        description: "Nom du magasin."
+      - name: store_city
+        description: "Ville du magasin."
+      - name: store_state
+        description: "État ou région du magasin."
+      - name: customer_city
+        description: "Ville de résidence du client"
+      - name: customer_state
+        description: "État du client."
+      - name: staff_first_name
+        description: "Prénom de l’employé."
+      - name: staff_last_name
+        description: "Nom de l’employé."
+      - name: quantity
+        description: "Quantité d’articles vendus."
+      - name: unit_price
+        description: "Prix unitaire du produit."
+      - name: discount
+        description: "Remise appliquée sur la ligne."
+      - name: total_item_order_amount
+        description: "Montant total de la ligne (arrondi à 2 décimales)."
+
+  # ===============================================================
+  # 🟦 int_local_bike_database__customer_orders
+  # ===============================================================
+  - name: int_local_bike_database__customer_orders
+    description: >
+      Agrégation des commandes clients incluant le nombre total de commandes,
+      le chiffre d’affaires généré et la dernière commande. Intègre l’État et la Ville du client.
+    columns:
+      - name: customer_id
+        description: "Identifiant unique du client."
+        tests:
+          - not_null
+      - name: customer_state
+        description: "État de résidence du client."
+      - name: customer_city
+        description: "Ville de résidence du client."
+      - name: total_orders
+        description: "Nombre total de commandes passées par le client."
+      - name: total_spent
+        description: "Montant total dépensé par le client (arrondi à 2 décimales)."
+      - name: avg_order_value
+        description: "Valeur moyenne d’une commande (arrondie à 2 décimales)."
+      - name: last_order_date
+        description: "Date de la dernière commande du client."
+
+  # ===============================================================
+  # 🟨 int_local_bike_database__inventory
+  # ===============================================================
+  - name: int_local_bike_database__inventory
+    description: >
+      Vue consolidée des stocks combinant produits, magasins et niveaux de stock.
+      Sert à analyser la disponibilité et la gestion des produits.
+    columns:
+      - name: store_id
+        description: "Identifiant du magasin."
+        tests:
+          - not_null
+      - name: product_id
+        description: "Identifiant du produit."
+        tests:
+          - not_null
+      - name: store_city
+        description: "Ville du magasin."
+      - name: category_name
+        description: "Catégorie du produit."
+      - name: stock_quantity
+        description: "Quantité totale en stock (arrondie à 2 décimales)."
+
+  # ===============================================================
+  # 🟧 int_local_bike_database__staff_performance
+  # ===============================================================
+  - name: int_local_bike_database__staff_performance
+    description: >
+      Synthèse des ventes par employé, mesurant la performance individuelle et la contribution aux ventes totales.
+    columns:
+      - name: staff_id
+        description: "Identifiant unique de l’employé."
+        tests:
+          - not_null
+      - name: store_id
+        description: "Magasin où l’employé travaille."
+      - name: staff_first_name
+        description: "Prénom de l’employé."
+      - name: staff_last_name
+        description: "Nom de l’employé."
+      - name: total_sales
+        description: "Chiffre d’affaires total généré par l’employé (arrondi à 2 décimales)."
+      - name: total_orders
+        description: "Nombre total de commandes traitées par l’employé."
+      - name: avg_order_value
+        description: "Valeur moyenne des commandes traitées par l’employé (arrondie à 2 décimales)."
+
+  # ===============================================================
+  # 🟥 int_local_bike_database__store_overview
+  # ===============================================================
+  - name: int_local_bike_database__store_overview
+    description: >
+      Vue synthétique regroupant les informations principales sur les magasins :
+      localisation, contact et effectifs.
+    columns:
+      - name: store_id
+        description: "Identifiant unique du magasin."
+        tests:
+          - not_null
+      - name: store_name
+        description: "Nom du magasin."
+      - name: store_city
+        description: "Ville du magasin."
+      - name: store_state
+        description: "État du magasin."
+      - name: phone
+        description: "Numéro de téléphone du magasin."
+      - name: email
+        description: "Adresse email du magasin."
+      - name: total_staff
+        description: "Nombre total d’employés affectés à ce magasin."
