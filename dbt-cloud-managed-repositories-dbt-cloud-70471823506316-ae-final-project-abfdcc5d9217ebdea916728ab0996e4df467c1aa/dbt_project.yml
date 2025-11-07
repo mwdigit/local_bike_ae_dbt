@@ -1,16 +1,16 @@
 # ===============================================
-# 📦 DBT PROJECT CONFIGURATION
+#  DBT PROJECT CONFIGURATION
 # Project: Local Bike Analytics
 # ===============================================
 
-name: 'my_new_project'
+name: 'local_bike_analytics'
 version: '1.0.0'
 config-version: 2
 
 profile: 'my_new_project'
 
 # ===============================================
-# 📁 Structure du projet
+#  Structure du projet
 # ===============================================
 model-paths: ["models"]
 analysis-paths: ["analyses"]
@@ -22,7 +22,7 @@ target-path: "target"
 clean-targets: ["target", "dbt_modules"]
 
 # ===============================================
-# 🧩 Matérialisation par défaut
+#  Matérialisation par défaut
 # ===============================================
 models:
   my_new_project:
@@ -50,26 +50,15 @@ models:
       +tags: ["mart"]
 
 # ===============================================
-# 🧰 Variables globales
+#  Variables globales
 # ===============================================
 vars:
-  # Exemple : ajout de variables globales pour les analyses futures
   default_discount_rate: 0.10
   currency_symbol: "€"
 
 # ===============================================
-# 🧪 Tests automatiques
+#  Tests automatiques
 # ===============================================
 tests:
   +store_failures: true
   +schema: test_results
-
-# ===============================================
-# 🧾 Documentation
-# ===============================================
-docs:
-  context:
-    project_name: "Local Bike Analytics"
-    description: "Pipeline analytique DBT sur BigQuery pour l’analyse des ventes, stocks et clients."
-  generate:
-    persist_docs: true

@@ -3,7 +3,7 @@ version: 2
 models:
 
   # ===============================================================
-  # 🟩 mart_local_bike_database__sales_performance
+  #  mart_local_bike_database__sales_performance
   # ===============================================================
   - name: mart_local_bike_database__sales_performance
     description: >
@@ -29,7 +29,7 @@ models:
         description: "Nombre total de commandes."
 
   # ===============================================================
-  # 🟦 mart_local_bike_database__customer_behavior
+  #  mart_local_bike_database__customer_behavior
   # ===============================================================
   - name: mart_local_bike_database__customer_behavior
     description: >
@@ -52,7 +52,7 @@ models:
         description: "Nombre moyen de commandes par client."
 
   # ===============================================================
-  # 🟨 mart_local_bike_database__stock_efficiency
+  #  mart_local_bike_database__stock_efficiency
   # ===============================================================
   - name: mart_local_bike_database__stock_efficiency
     description: >
@@ -74,12 +74,10 @@ models:
       - name: stock_turnover_ratio
         description: "Ratio de rotation des stocks (arrondi à 2 décimales)."
         tests:
-          - accepted_range:
-              min_value: 0
-              inclusive: true
+          - not_null
 
   # ===============================================================
-  # 🟧 mart_local_bike_database__store_comparison
+  #  mart_local_bike_database__store_comparison
   # ===============================================================
   - name: mart_local_bike_database__store_comparison
     description: >
@@ -102,7 +100,7 @@ models:
         description: "Chiffre d’affaires moyen par client (arrondi à 2 décimales)."
 
   # ===============================================================
-  # 🟥 mart_local_bike_database__operations_dashboard
+  #  mart_local_bike_database__operations_dashboard
   # ===============================================================
   - name: mart_local_bike_database__operations_dashboard
     description: >

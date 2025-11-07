@@ -3,7 +3,7 @@ version: 2
 models:
 
   # ===============================================================
-  # 🟩 stg_local_bike_database__brands
+  #  stg_local_bike_database__brands
   # ===============================================================
   - name: stg_local_bike_database__brands
     description: "Table des marques de vélos disponibles chez Local Bike."
@@ -17,7 +17,7 @@ models:
         description: "Nom de la marque de vélo."
 
   # ===============================================================
-  # 🟦 stg_local_bike_database__categories
+  #  stg_local_bike_database__categories
   # ===============================================================
   - name: stg_local_bike_database__categories
     description: "Table des catégories de produits (route, VTT, urbain, accessoires, etc.)."
@@ -31,7 +31,7 @@ models:
         description: "Nom de la catégorie de produit."
 
   # ===============================================================
-  # 🟨 stg_local_bike_database__customers
+  #  stg_local_bike_database__customers
   # ===============================================================
   - name: stg_local_bike_database__customers
     description: "Table des clients de Local Bike : identité, contact et localisation."
@@ -57,7 +57,7 @@ models:
         description: "Code postal du client."
 
   # ===============================================================
-  # 🟧 stg_local_bike_database__products
+  #  stg_local_bike_database__products
   # ===============================================================
   - name: stg_local_bike_database__products
     description: "Table des produits vendus (vélos et accessoires)."
@@ -87,7 +87,7 @@ models:
         description: "Prix unitaire du produit."
 
   # ===============================================================
-  # 🟥 stg_local_bike_database__orders
+  #  stg_local_bike_database__orders
   # ===============================================================
   - name: stg_local_bike_database__orders
     description: "Table des commandes passées par les clients dans les magasins Local Bike."
@@ -121,7 +121,7 @@ models:
         description: "Statut actuel de la commande."
 
   # ===============================================================
-  # 🟫 stg_local_bike_database__order_items
+  #  stg_local_bike_database__order_items
   # ===============================================================
   - name: stg_local_bike_database__order_items
     description: "Table des lignes de commande : détail des produits vendus et des montants associés."
@@ -153,7 +153,7 @@ models:
         description: "Montant total de la ligne (arrondi à 2 décimales)."
 
   # ===============================================================
-  # 🟪 stg_local_bike_database__staffs
+  #  stg_local_bike_database__staffs
   # ===============================================================
   - name: stg_local_bike_database__staffs
     description: "Table des employés et vendeurs travaillant dans les magasins Local Bike."
@@ -179,7 +179,7 @@ models:
         description: "Numéro de téléphone de l’employé."
 
   # ===============================================================
-  # 🟫 stg_local_bike_database__stocks
+  #  stg_local_bike_database__stocks
   # ===============================================================
   - name: stg_local_bike_database__stocks
     description: "Table des niveaux de stock par produit et par magasin."
@@ -205,7 +205,7 @@ models:
         description: "Quantité en stock (arrondie à 2 décimales)."
 
   # ===============================================================
-  # 🟦 stg_local_bike_database__stores
+  #  stg_local_bike_database__stores
   # ===============================================================
   - name: stg_local_bike_database__stores
     description: "Table des magasins Local Bike et de leurs informations de contact et de localisation."
