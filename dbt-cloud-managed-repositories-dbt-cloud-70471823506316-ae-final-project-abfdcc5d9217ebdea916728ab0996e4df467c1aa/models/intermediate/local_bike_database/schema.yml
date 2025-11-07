@@ -3,7 +3,7 @@ version: 2
 models:
 
   # ===============================================================
-  # 🟩 int_local_bike_database__sales
+  #  int_local_bike_database__sales
   # ===============================================================
   - name: int_local_bike_database__sales
     description: >
@@ -56,7 +56,7 @@ models:
         description: "Montant total de la ligne (arrondi à 2 décimales)."
 
   # ===============================================================
-  # 🟦 int_local_bike_database__customer_orders
+  #  int_local_bike_database__customer_orders
   # ===============================================================
   - name: int_local_bike_database__customer_orders
     description: >
@@ -81,7 +81,7 @@ models:
         description: "Date de la dernière commande du client."
 
   # ===============================================================
-  # 🟨 int_local_bike_database__inventory
+  #  int_local_bike_database__inventory
   # ===============================================================
   - name: int_local_bike_database__inventory
     description: >
@@ -104,7 +104,7 @@ models:
         description: "Quantité totale en stock (arrondie à 2 décimales)."
 
   # ===============================================================
-  # 🟧 int_local_bike_database__staff_performance
+  #  int_local_bike_database__staff_performance
   # ===============================================================
   - name: int_local_bike_database__staff_performance
     description: >
@@ -128,7 +128,7 @@ models:
         description: "Valeur moyenne des commandes traitées par l’employé (arrondie à 2 décimales)."
 
   # ===============================================================
-  # 🟥 int_local_bike_database__store_overview
+  #  int_local_bike_database__store_overview
   # ===============================================================
   - name: int_local_bike_database__store_overview
     description: >
